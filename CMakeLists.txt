@@ -12,12 +12,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.17)
 
 if(POLICY CMP0077)
   cmake_policy(SET CMP0077 NEW)
 endif()
 
+set(CMAKE_DEFAULT_BUILD_TYPE Release)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 project(mx25519
@@ -40,11 +41,6 @@ if(NOT ARCH_ID)
     set(CMAKE_SYSTEM_PROCESSOR ${CMAKE_HOST_SYSTEM_PROCESSOR})
   endif()
   string(TOLOWER "${CMAKE_SYSTEM_PROCESSOR}" ARCH_ID)
-endif()
-
-if(NOT CMAKE_BUILD_TYPE)
-  set(CMAKE_BUILD_TYPE Release)
-  message(STATUS "Setting default build type: ${CMAKE_BUILD_TYPE}")
 endif()
 
 message(STATUS "Build architecture: ${ARCH_ID}")
