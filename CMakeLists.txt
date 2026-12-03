@@ -20,9 +20,11 @@ endif()
 
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
-set(MX25519_VERSION 1)
-
-project(mx25519 C)
+project(mx25519
+  VERSION 1.0.0
+  DESCRIPTION "Cross-platform high-performance library for Diffie-Hellman key exchange"
+  LANGUAGES C
+)
 
 set(mx25519_sources
 src/portable/scalarmult.c
@@ -80,7 +82,7 @@ set_property(TARGET mx25519 PROPERTY PUBLIC_HEADER include/mx25519.h)
 target_include_directories(mx25519
   PUBLIC include/)
 target_compile_definitions(mx25519 PRIVATE MX25519_SHARED)
-set_target_properties(mx25519 PROPERTIES SOVERSION ${MX25519_VERSION})
+set_target_properties(mx25519 PROPERTIES SOVERSION ${PROJECT_VERSION})
 
 add_library(mx25519_static STATIC ${mx25519_sources})
 set_property(TARGET mx25519_static PROPERTY PUBLIC_HEADER include/mx25519.h)
