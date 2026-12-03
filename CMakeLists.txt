@@ -24,6 +24,7 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 project(mx25519
   VERSION 1.0.0
   DESCRIPTION "Cross-platform high-performance library for Diffie-Hellman key exchange"
+  HOMEPAGE_URL "https://github.com/tevador/mx25519/"
   LANGUAGES C
 )
 
