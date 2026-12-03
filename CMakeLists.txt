@@ -18,6 +18,8 @@ if(POLICY CMP0077)
   cmake_policy(SET CMP0077 NEW)
 endif()
 
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
 set(MX25519_VERSION 1)
 
 project(mx25519 C)
@@ -74,7 +76,6 @@ endif()
 set(MX25519_INCLUDE "${CMAKE_CURRENT_SOURCE_DIR}/include" CACHE STRING "mx25519 include path")
 
 add_library(mx25519 SHARED ${mx25519_sources})
-set_property(TARGET mx25519 PROPERTY POSITION_INDEPENDENT_CODE ON)
 set_property(TARGET mx25519 PROPERTY PUBLIC_HEADER include/mx25519.h)
 target_include_directories(mx25519
   PUBLIC include/)
@@ -82,7 +83,6 @@ target_compile_definitions(mx25519 PRIVATE MX25519_SHARED)
 set_target_properties(mx25519 PROPERTIES SOVERSION ${MX25519_VERSION})
 
 add_library(mx25519_static STATIC ${mx25519_sources})
-set_property(TARGET mx25519_static PROPERTY POSITION_INDEPENDENT_CODE ON)
 set_property(TARGET mx25519_static PROPERTY PUBLIC_HEADER include/mx25519.h)
 target_include_directories(mx25519_static
   PUBLIC include/)
@@ -99,7 +99,6 @@ add_executable(mx25519-tests
 target_compile_definitions(mx25519-tests PRIVATE MX25519_STATIC)
 target_link_libraries(mx25519-tests
   PRIVATE mx25519_static)
-set_property(TARGET mx25519-tests PROPERTY POSITION_INDEPENDENT_CODE ON)
 
 add_executable(mx25519-bench
   tests/bench.c
@@ -108,4 +107,3 @@ target_include_directories(mx25519-bench PRIVATE src)
 target_compile_definitions(mx25519-bench PRIVATE MX25519_STATIC)
 target_link_libraries(mx25519-bench
   PRIVATE mx25519_static)
-set_property(TARGET mx25519-bench PROPERTY POSITION_INDEPENDENT_CODE ON)
