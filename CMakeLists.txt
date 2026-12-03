@@ -38,10 +38,6 @@ if(NOT ARCH_ID)
   string(TOLOWER "${CMAKE_SYSTEM_PROCESSOR}" ARCH_ID)
 endif()
 
-if(NOT ARM_ID)
-  set(ARM_ID "${ARCH_ID}")
-endif()
-
 if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
   message(STATUS "Setting default build type: ${CMAKE_BUILD_TYPE}")
@@ -69,7 +65,7 @@ if(MX25519_COPYLEFT AND (CMAKE_SIZEOF_VOID_P EQUAL 8) AND (ARCH_ID STREQUAL "x86
 endif()
 
 # ARM64
-if(MX25519_COPYLEFT AND (ARM_ID STREQUAL "aarch64" OR ARM_ID STREQUAL "arm64" OR ARM_ID STREQUAL "armv8-a"))
+if(MX25519_COPYLEFT AND (ARCH_ID STREQUAL "aarch64" OR ARCH_ID STREQUAL "arm64" OR ARCH_ID STREQUAL "armv8-a"))
   list(APPEND mx25519_sources src/arm64/scalarmult.S)
   set_property(SOURCE src/arm64/scalarmult.S PROPERTY LANGUAGE C)
   set_property(SOURCE src/arm64/scalarmult.S PROPERTY XCODE_EXPLICIT_FILE_TYPE sourcecode.asm)
